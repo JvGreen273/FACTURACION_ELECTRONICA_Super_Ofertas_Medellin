@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Ofertas Calzado · Facturas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1130;--ink2:#161b45;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--cyan:#35e0f2;--pink:#ff3d7f;--text:#e9ecff;--muted:#9aa3d6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--ink);color:var(--text);min-height:100vh}
+[hidden]{display:none!important}
+.grid-bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 85% -10%,rgba(255,61,127,.28),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(53,224,242,.22),transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px,var(--ink)}
+.app{padding:0 clamp(14px,4vw,48px) 40px;max-width:1280px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:700;color:var(--ink);background:linear-gradient(135deg,var(--cyan),var(--pink));box-shadow:0 0 28px rgba(53,224,242,.45)}
+h1{font-size:clamp(17px,2.5vw,25px);margin:0}
+.brand p{margin:2px 0 0;color:var(--cyan);font-size:14px}
+.local-pick{display:flex;align-items:center;gap:10px}
+.local-pick select{min-width:210px;border-color:var(--cyan)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{font:inherit;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer}
+.tab.on{color:var(--ink);background:linear-gradient(135deg,var(--cyan),#7aa8ff);border-color:transparent;font-weight:700}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(14px)}
+h2{margin:0 0 14px;font-size:20px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+fieldset{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;padding:12px;display:grid;gap:10px;min-width:0}
+legend{padding:0 8px;color:var(--cyan);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 120px;min-width:0}
+.f{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+input,select{width:100%;font:inherit;color:var(--text);background:rgba(8,10,35,.7);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus,select:focus,button:focus-visible,.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+option{background:var(--ink2)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;color:var(--ink);background:linear-gradient(135deg,var(--cyan),#7aa8ff);flex:0 0 auto;display:inline-block}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.big{padding:13px 20px}
+.btn:active{transform:scale(.97)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.items li{display:flex;justify-content:space-between;gap:8px;align-items:center;background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px;font-size:14px}
+.items button{background:none;border:0;color:var(--pink);cursor:pointer;font-size:18px}
+.sum{text-align:right;font-size:18px;font-weight:700;color:var(--cyan)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.filters .f{flex:0 1 150px}.filters .grow{flex:1 1 200px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(8,10,35,.5)}
+.stat b{display:block;font-size:22px;color:var(--cyan)}.stat span{color:var(--muted);font-size:13px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:8px 6px}
+.tbl td{border-bottom:1px solid rgba(255,255,255,.07);padding:8px 6px;white-space:nowrap}
+.tbl .n{text-align:right}
+.tbl td:last-child{text-align:right}
+.mini{font:inherit;font-size:13px;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 9px;cursor:pointer;margin-left:4px}
+.mini.del{color:var(--pink);border-color:rgba(255,61,127,.5)}
+.note{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+dialog{border:1px solid var(--cyan);border-radius:16px;background:var(--ink2);color:var(--text);padding:14px;max-height:94vh;overflow:auto;max-width:96vw}
+dialog::backdrop{background:rgba(5,6,20,.75)}
+.dlg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;justify-content:center}
+#tkHost{display:flex;justify-content:center}
+.tk{width:340px;background:#fff;color:#111;padding:22px 20px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.35}
+.tk h4{margin:0 0 8px;font-size:20px;text-align:center}
+.tk .c{text-align:center}
+.tk .b{font-weight:700}
+.tk hr{border:0;border-top:1px dashed #555;margin:9px 0}
+.tk table{width:100%;border-collapse:collapse}
+.tk th{text-align:left;border-bottom:1px solid #111;padding:3px 0}
+.tk td{padding:3px 0;vertical-align:top}
+.tk .n{text-align:right;white-space:nowrap}
+.tk .l{display:flex;justify-content:space-between}
+.tk .t{font-weight:700;font-size:15px}
+.tk .qr{display:flex;justify-content:center;margin-top:10px}
+.tk .int{margin-top:8px;font-size:10px;color:#555;text-align:center}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+@media print{
+  @page{margin:6mm}
+  body{background:#fff}.grid-bg,.app,.dlg-actions{display:none!important}
+  dialog{position:static;border:0;padding:0;background:#fff;max-height:none;overflow:visible}
+  #tkHost{display:block}.tk{margin:auto}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="app">
+<header class="top">
+  <div class="brand">
+    <div class="logo">SO</div>
+    <div><h1>Super Ofertas Calzado Medellín</h1><p>Facturas electrónicas</p></div>
+  </div>
+  <div class="local-pick"><label for="local">Local</label><select id="local"></select></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" data-t="nueva">Nueva factura</button>
+  <button class="tab" data-t="historial">Historial</button>
+</nav>
+
+<main>
+<!-- NUEVA / EDITAR -->
+<section id="nueva" class="panel view">
+  <h2 id="formTitle">Nueva factura</h2>
+  <div class="cols">
+    <div>
+      <fieldset><legend>Datos de la factura</legend>
+        <div class="row">
+          <label class="f">Folio<input id="folio" placeholder="MC00001"></label>
+          <label class="f">Fecha y hora<input id="fecha" type="datetime-local"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Cliente</legend>
+        <div class="row">
+          <input id="cNombre" placeholder="Nombre">
+          <select id="cTipoDoc"><option>CC</option><option>NIT</option><option>CE</option><option>Pasaporte</option></select>
+          <input id="cDoc" placeholder="Documento">
+        </div>
+        <div class="row"><input id="cTel" placeholder="Teléfono"><input id="cMail" type="email" placeholder="Correo"></div>
+      </fieldset>
+      <fieldset><legend>Pago</legend>
+        <div class="row">
+          <select id="pago"><option>EFECTIVO</option><option>TARJETA DÉBITO</option><option>TARJETA CRÉDITO</option><option>TRANSFERENCIA</option><option>NEQUI</option><option>DAVIPLATA</option><option>BRE-B</option></select>
+          <label class="f">Descuento ($)<input id="descuento" type="number" min="0" value="0"></label>
+        </div>
+      </fieldset>
+    </div>
+    <div>
+      <fieldset><legend>Productos</legend>
+        <div class="row">
+          <input id="ref" list="refs" placeholder="Código o nombre (ej. 173 o CROCS)">
+          <input id="precio" type="number" min="0" placeholder="Precio">
+          <input id="cant" type="number" min="1" value="1" aria-label="Cantidad">
+          <button type="button" id="add" class="btn">Agregar</button>
+        </div>
+        <datalist id="refs"></datalist>
+        <ul id="items" class="items"></ul>
+        <div class="sum" id="sumForm"></div>
+      </fieldset>
+      <div class="actions">
+        <button type="button" id="save" class="btn big">Generar factura</button>
+        <button type="button" id="cancel" class="btn ghost big" hidden>Cancelar edición</button>
+        <button type="button" id="reset" class="btn ghost big">Limpiar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIAL -->
+<section id="historial" class="panel view" hidden>
+  <div class="filters">
+    <label class="f">Desde<input id="fDesde" type="date"></label>
+    <label class="f">Hasta<input id="fHasta" type="date"></label>
+    <label class="f">Local<select id="fLocal"><option value="">Todos</option></select></label>
+    <label class="f">Pago<select id="fPago"><option value="">Todos</option></select></label>
+    <label class="f grow">Buscar<input id="fTxt" placeholder="Folio, cliente o documento"></label>
+    <button class="btn ghost" id="fClear">Limpiar filtros</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="scroll">
+    <table class="tbl"><thead><tr><th>Folio</th><th>Fecha</th><th>Local</th><th>Cliente</th><th>Pago</th><th class="n">Total</th><th></th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="csv">Exportar CSV</button>
+    <button class="btn ghost" id="bk">Copia de seguridad</button>
+    <label class="btn ghost" for="rs">Restaurar copia</label><input type="file" id="rs" accept=".json" hidden>
+  </div>
+</section>
+</main>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg-actions">
+    <button class="btn" id="dPng">Descargar imagen</button>
+    <button class="btn ghost" id="dPrint">Imprimir / PDF</button>
+    <button class="btn ghost" id="dClose">Cerrar</button>
+  </div>
+  <div id="tkHost"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const IVA = 0.19;
+const PREFIJO = "MC";
+const FOLIO_INICIAL = 1;
+const DIAN_URL = "https://www.dian.gov.co";
+
+const LOCALES = [
+  ["101","SEVILLA",""],["102","ZARZAL",""],["104","SUBA",""],
+  ["106","ACACIAS",""],["107","LA DORADA",""],["108","CARTAGO",""],
+  ["109","FUSAGASUGÁ",""],["110","CHINQUINQUIRA","CARRERA 10 #16-24"],["111","UNIÓN",""]
+];
+
+const CATALOGO = `148 TORRETIN IMPOR|149 FLORENTINO BOTA|150 IMPOR ECO X|151 IMPOR DAMA MED|152 IMPOR DAMA MAX|153 IMPOR HOMBRE ECO|154 IMPOR HOMBRE MED|155 IMPOR HOMBRE MAX|156 VEGAS|157 COLEGIAL BLANCO|158 COLEGIAL NEGRO|159 PLATAFORMA DAMA ECO|160 PLATAFORMA DAMA MAX|161 MOCASIN|162 COLEGIAL MAX|163 VANS HOMBRE|164 ZAPATO ELEGANTE DAMA|165 MEDIA DAMA|166 TACON DAMA|167 BOTA EXTRALARGA|168 TIPO CROCS|169 TORRETIN MAX|170 VANS X|171 IMPORTADO XL|172 CROCS ECO|173 CROCS MED|174 CROCS MAX|175 SANDALIA PLANA|176 ZAPCOL VEGA|177 SANDALIA NINA|178 IMPORTADO XL MAX|179 PROMOCION ECO|180 SANDALIA DE PLATAFORMA|181 TENI DAMA PLATAFORMA|182 BOTA EXTRALARGA MAX|183 ELEGANTE PROMO|184 DEPORTIVO UNISEX ECO|185 DEPORTIVO UNISEX MED|186 DEPORTIVO UNISEX MAX|187 PLANTILLA GRUESA|188 PLANTILLA DELGADA|189 CORDON SENCILLO|190 CORDON GRUESO|191 MEDIA ANIMAL PRINT|192 MEDIA ECO UNISEX|193 MEDIA MAX UNISEX|194 MEDIA CABALLERO LARGA|195 MEDIA CABALLERO TOBI|196 MEDIA NINOS|197 MEDIA DAMA ECO|198 MEDIA UNICOLOR V|199 MEDIA TOBILLERA|200 MEDIA LARGA ECO`
+  .split("|").map(s => { const i = s.indexOf(" "); return [s.slice(0,i), s.slice(i+1)]; });
+
+const $ = id => document.getElementById(id);
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ alert("No se pudo guardar en este navegador."); } };
+const pad2 = n => String(n).padStart(2,"0");
+const toLocalInput = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const dayKey = iso => iso.slice(0,10);
+
+let facturas = load("facturas", []);
+let items = [], editId = null, current = null;
+const localInfo = c => LOCALES.find(l => l[0] === c);
+const PAGOS = [...$("pago").options].map(o => o.value);
+
+LOCALES.forEach(([c,n]) => { $("local").add(new Option(`${c}. ${n}`, c)); $("fLocal").add(new Option(`${c}. ${n}`, c)); });
+PAGOS.forEach(p => $("fPago").add(new Option(p, p)));
+$("refs").innerHTML = CATALOGO.map(([c,n]) => `<option value="${c} · ${n}">`).join("");
+$("local").value = load("local", "110");
+$("local").onchange = () => { save("local", $("local").value); if(!editId) nuevoFolio(); };
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t === b));
+  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== b.dataset.t);
+  if (b.dataset.t === "historial") renderHist();
+});
+
+function proximoNum(local){
+  const usados = facturas.filter(f => f.local === local).map(f => f.num);
+  return Math.max(FOLIO_INICIAL - 1, ...usados) + 1;
+}
+const folioDe = n => PREFIJO + String(n).padStart(5, "0");
+function nuevoFolio(){ $("folio").value = folioDe(proximoNum($("local").value)); }
+
+function resolverRef(txt){
+  const t = txt.trim().toUpperCase();
+  return CATALOGO.find(([c,n]) => t === `${c} · ${n}` || t === c || t === n) ||
+         CATALOGO.filter(([c,n]) => n.includes(t) || c === t).length === 1 && CATALOGO.find(([c,n]) => n.includes(t) || c === t);
+}
+$("add").onclick = () => {
+  const r = resolverRef($("ref").value), p = +$("precio").value, q = +$("cant").value;
+  if(!r) return alert("No encontré esa referencia. Escribe el código o elige una de la lista.");
+  if(!(p > 0) || !(q > 0)) return alert("Escribe el precio y la cantidad.");
+  items.push({ref:r[0], nombre:r[1], precio:p, cant:q});
+  $("ref").value = ""; $("precio").value = ""; $("cant").value = 1; $("ref").focus();
+  renderItems();
+};
+$("precio").addEventListener("keydown", e => { if(e.key === "Enter") $("add").click(); });
+function totales(its, desc){
+  const bruto = its.reduce((s,i) => s + i.precio*i.cant, 0);
+  const total = Math.max(0, bruto - (desc||0));
+  const base = Math.round(total/(1+IVA));
+  return {bruto, total, base, iva: total - base};
+}
+function renderItems(){
+  $("items").innerHTML = items.map((it,i) =>
+    `<li><span>${it.cant} × ${esc(it.nombre)}</span><span>$ ${fmt(it.precio*it.cant)} <button type="button" data-i="${i}" aria-label="Quitar">×</button></span></li>`).join("");
+  $("items").querySelectorAll("button").forEach(b => b.onclick = () => { items.splice(+b.dataset.i,1); renderItems(); });
+  $("sumForm").textContent = items.length ? "Total $ " + fmt(totales(items, +$("descuento").value).total) : "";
+}
+$("descuento").oninput = renderItems;
+
+function limpiar(){
+  items = []; editId = null;
+  ["cNombre","cDoc","cTel","cMail","ref","precio"].forEach(i => $(i).value = "");
+  $("cant").value = 1; $("descuento").value = 0; $("pago").selectedIndex = 0; $("cTipoDoc").selectedIndex = 0;
+  $("fecha").value = toLocalInput(new Date()); nuevoFolio(); renderItems();
+  $("formTitle").textContent = "Nueva factura"; $("save").textContent = "Generar factura"; $("cancel").hidden = true;
+}
+$("reset").onclick = limpiar;
+$("cancel").onclick = () => { limpiar(); };
+
+$("save").onclick = () => {
+  if(!items.length) return alert("Agrega al menos un producto.");
+  if(!$("cNombre").value.trim()) return alert("Escribe el nombre del cliente.");
+  const folio = $("folio").value.trim().toUpperCase();
+  if(!folio) return alert("El folio no puede estar vacío.");
+  if(facturas.some(f => f.folio === folio && f.local === $("local").value && f.id !== editId)) return alert("Ya existe una factura con ese folio en este local.");
+  const m = folio.match(/(\d+)$/);
+  const f = {
+    id: editId || Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    local: $("local").value, folio, num: m ? +m[1] : 0,
+    fecha: new Date($("fecha").value || Date.now()).toISOString(),
+    cliente: {nombre:$("cNombre").value.trim(), tipoDoc:$("cTipoDoc").value, doc:$("cDoc").value.trim(), tel:$("cTel").value.trim(), mail:$("cMail").value.trim()},
+    items: items.map(i => ({...i})), pago: $("pago").value, descuento: +$("descuento").value || 0
+  };
+  const i = facturas.findIndex(x => x.id === f.id);
+  if(i >= 0) facturas[i] = f; else facturas.push(f);
+  save("facturas", facturas);
+  limpiar(); verFactura(f);
+};
+
+function ticketHTML(f){
+  const [cod, nom, dir] = localInfo(f.local);
+  const d = new Date(f.fecha), t = totales(f.items, f.descuento);
+  const fecha = `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+  const hora = `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+  const c = f.cliente;
+  return `<div class="tk" id="tk">
+  <h4>Factura electrónica</h4>
+  <div class="c b">SUPER OFERTAS ${esc(nom)}</div>
+  ${dir ? `<div class="c">${esc(dir)}</div>` : ""}
+  <div class="c">${cod} - SUPER OFERTAS ${esc(nom)}</div>
+  <hr><div class="c b">Facturacion</div>
+  <div>Folio: ${esc(f.folio)}</div><div>Fecha: ${fecha}</div><div>Hora: ${hora}</div>
+  <hr><div class="b">Datos de la clienta</div>
+  <div>Nombre: ${esc(c.nombre)}</div>
+  ${c.doc ? `<div>Documento: ${esc(c.doc)}</div>` : ""}
+  ${c.tel ? `<div>Teléfono: ${esc(c.tel)}</div>` : ""}
+  <hr>
+  <table><thead><tr><th>Producto</th><th class="n">Cant</th><th class="n">Total</th></tr></thead><tbody>
+  ${f.items.map(i => `<tr><td>${esc(i.nombre)}</td><td class="n">${i.cant}</td><td class="n">${fmt(i.precio*i.cant)}</td></tr>`).join("")}
+  </tbody></table><hr>
+  <div class="l"><span>1</span><span>${fmt(t.base)}</span></div>
+  <div class="l"><span>IVA ${IVA*100}%</span><span>$ ${fmt(t.iva)}</span></div>
+  <div class="l t"><span>Total</span><span>$ ${fmt(t.total)}</span></div>
+  <div class="l"><span>${esc(f.pago)}</span><span>$ ${fmt(t.total)}</span></div>
+  <hr><div class="b">Descuento(s) Otorgados</div>
+  ${f.descuento ? `<div class="l"><span></span><span>$ ${fmt(f.descuento)}</span></div>` : ""}
+  <div class="c b" style="margin-top:8px">¡GRACIAS POR SU COMPRA!</div>
+  <div class="qr" id="qr"></div>
+  </div>`;
+}
+function verFactura(f){
+  current = f;
+  $("tkHost").innerHTML = ticketHTML(f);
+  new QRCode($("qr"), {text: DIAN_URL, width: 84, height: 84});
+  if(!$("dlg").open) $("dlg").showModal();
+}
+$("dClose").onclick = () => $("dlg").close();
+$("dPrint").onclick = () => window.print();
+$("dPng").onclick = async () => {
+  const el = $("tk");
+  const canvas = await html2canvas(el, {scale: 3, backgroundColor: "#ffffff"});
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = `${current.folio}_${current.local}.png`;
+  a.click();
+};
+
+function filtradas(){
+  const d = $("fDesde").value, h = $("fHasta").value, l = $("fLocal").value, p = $("fPago").value, q = $("fTxt").value.trim().toLowerCase();
+  const loc = f => dayKey(toLocalInput(new Date(f.fecha)));
+  return facturas.filter(f =>
+    (!d || loc(f) >= d) && (!h || loc(f) <= h) && (!l || f.local === l) && (!p || f.pago === p) &&
+    (!q || `${f.folio} ${f.cliente.nombre} ${f.cliente.doc}`.toLowerCase().includes(q))
+  ).sort((a,b) => b.fecha.localeCompare(a.fecha));
+}
+function renderHist(){
+  const list = filtradas();
+  const tot = list.reduce((s,f) => s + totales(f.items,f.descuento).total, 0);
+  const iva = list.reduce((s,f) => s + totales(f.items,f.descuento).iva, 0);
+  $("stats").innerHTML = `<div class="stat"><b>${list.length}</b><span>Facturas</span></div>
+    <div class="stat"><b>$ ${fmt(tot)}</b><span>Ventas</span></div>
+    <div class="stat"><b>$ ${fmt(iva)}</b><span>IVA</span></div>
+    <div class="stat"><b>$ ${fmt(list.length ? tot/list.length : 0)}</b><span>Promedio por factura</span></div>`;
+  $("rows").innerHTML = list.length ? list.map(f => {
+    const d = new Date(f.fecha);
+    return `<tr><td>${esc(f.folio)}</td><td>${d.toLocaleDateString("es-CO")} ${pad2(d.getHours())}:${pad2(d.getMinutes())}</td>
+    <td>${f.local}</td><td>${esc(f.cliente.nombre)}</td><td>${esc(f.pago)}</td><td class="n">$ ${fmt(totales(f.items,f.descuento).total)}</td>
+    <td><button class="mini" data-a="ver" data-id="${f.id}">Ver</button><button class="mini" data-a="ed" data-id="${f.id}">Editar</button><button class="mini del" data-a="del" data-id="${f.id}">Borrar</button></td></tr>`;
+  }).join("") : `<tr><td colspan="7" class="empty">No hay facturas con estos filtros.</td></tr>`;
+}
+$("rows").onclick = e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const f = facturas.find(x => x.id === b.dataset.id); if(!f) return;
+  if(b.dataset.a === "ver") verFactura(f);
+  if(b.dataset.a === "del" && confirm(`¿Borrar la factura ${f.folio}? No se puede deshacer.`)){
+    facturas = facturas.filter(x => x.id !== f.id); save("facturas", facturas); renderHist();
+  }
+  if(b.dataset.a === "ed"){
+    editId = f.id; items = f.items.map(i => ({...i}));
+    $("local").value = f.local; $("folio").value = f.folio; $("fecha").value = toLocalInput(new Date(f.fecha));
+    $("cNombre").value = f.cliente.nombre; $("cTipoDoc").value = f.cliente.tipoDoc; $("cDoc").value = f.cliente.doc;
+    $("cTel").value = f.cliente.tel; $("cMail").value = f.cliente.mail; $("pago").value = f.pago; $("descuento").value = f.descuento;
+    $("formTitle").textContent = `Editando ${f.folio}`; $("save").textContent = "Guardar cambios"; $("cancel").hidden = false;
+    renderItems(); document.querySelector('.tab[data-t="nueva"]').click();
+  }
+};
+["fDesde","fHasta","fLocal","fPago","fTxt"].forEach(i => $(i).addEventListener("input", renderHist));
+$("fClear").onclick = () => { ["fDesde","fHasta","fLocal","fPago","fTxt"].forEach(i => $(i).value = ""); renderHist(); };
+
+function descargar(nombre, texto, tipo){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], {type: tipo})); a.download = nombre; a.click();
+}
+$("csv").onclick = () => {
+  const rows = [["Folio","Fecha","Local","Cliente","Documento","Pago","Descuento","Base","IVA","Total"]];
+  filtradas().forEach(f => { const t = totales(f.items,f.descuento);
+    rows.push([f.folio, f.fecha, f.local, f.cliente.nombre, f.cliente.doc, f.pago, f.descuento, t.base, t.iva, t.total]); });
+  descargar("facturas.csv", "\ufeff" + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n"), "text/csv");
+};
+$("bk").onclick = () => descargar(`respaldo_facturas_${dayKey(new Date().toISOString())}.json`, JSON.stringify(facturas), "application/json");
+$("rs").onchange = async e => {
+  try{
+    const data = JSON.parse(await e.target.files[0].text());
+    if(!Array.isArray(data)) throw 0;
+    if(!confirm(`Se encontraron ${data.length} facturas. Se combinarán con las actuales.`)) return;
+    const ids = new Set(facturas.map(f => f.id));
+    facturas = facturas.concat(data.filter(f => f && f.id && !ids.has(f.id)));
+    save("facturas", facturas); renderHist();
+  }catch(err){ alert("El archivo no es una copia válida."); }
+  e.target.value = "";
+};
+
+limpiar();
+</script>
+</body>
+</html>
